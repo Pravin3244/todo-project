@@ -1,0 +1,161 @@
+/* ─── Tokens ─────────────────────────────────────────────── */
+:root {
+  --bg:          #0f1117;
+  --surface:     #181c27;
+  --border:      #2a2f42;
+  --amber:       #f5a623;
+  --amber-dim:   #c27e10;
+  --text-primary:#e8eaf0;
+  --text-muted:  #7a8099;
+  --radius:      12px;
+  --transition:  0.22s ease;
+}
+
+/* ─── Reset & Base ───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0f172a;
+  background-color: var(--bg);
+  color: white;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* ─── Layout ─────────────────────────────────────────────── */
+.signup-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+
+  /* Subtle radial glow behind the card */
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 40%, rgba(245, 166, 35, 0.07) 0%, transparent 70%),
+    var(--bg);
+}
+
+/* ─── Card ───────────────────────────────────────────────── */
+.signup-box {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.75rem 2.5rem 2.25rem;
+  box-shadow:
+    0 0 0 1px rgba(245, 166, 35, 0.04),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* ─── Heading — signature element ───────────────────────── */
+.heading {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.55rem;
+}
+
+/* Animated amber underline */
+.heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--amber), var(--amber-dim));
+  border-radius: 2px;
+  animation: pulse-bar 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse-bar {
+  0%, 100% { opacity: 1;   transform: scaleX(1);    }
+  50%       { opacity: 0.55; transform: scaleX(0.88); }
+}
+
+/* ─── Form ───────────────────────────────────────────────── */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* ─── Text Input ─────────────────────────────────────────── */
+.inp {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.inp::placeholder {
+  color: var(--text-muted);
+}
+
+.inp:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.15);
+}
+
+/* ─── Submit Button ──────────────────────────────────────── */
+.submit-button {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  background: var(--amber);
+  color: #0f1117;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.submit-button:hover {
+  background: #fbb740;
+  box-shadow: 0 4px 20px rgba(245, 166, 35, 0.35);
+  transform: translateY(-1px);
+}
+
+.submit-button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .login-box {
+    padding: 2rem 1.5rem 1.75rem;
+  }
+
+  .heading {
+    font-size: 1.45rem;
+  }
+}
+
+/* ─── Accessibility ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .heading::after {
+    animation: none;
+  }
+  .submit-button,
+  .inp {
+    transition: none;
+  }
+}
